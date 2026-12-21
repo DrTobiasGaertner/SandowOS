@@ -1,0 +1,332 @@
+<div class="space-y-5">
+  <!-- Top Session & Auto Date/Time Bar -->
+  <div class="sandow-card p-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg font-bold">Track Lifts &amp; Active Session</h1>
+        <span id="liftAutoTimeBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          Auto timestamp: Now
+        </span>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+        Every set stamps the current date &amp; time automatically and updates your 10-day rolling muscle heatmap.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        id="liftEditTimeToggle"
+        type="button"
+        class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-medium transition"
+      >
+        Edit Date/Time
+      </button>
+      <div id="liftCustomTimeWrap" class="hidden flex items-center gap-1.5">
+        <input id="liftCustomTimestamp" type="datetime-local" class="sandow-input text-xs py-1.5 w-auto" />
+        <button id="liftResetTimeBtn" type="button" class="text-[11px] text-amber-600 dark:text-sandow-gold hover:underline">Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- LEFT COLUMN: Today's Plan + Sweaty-Hand Set Logger + Recent Sets -->
+    <div class="lg:col-span-7 space-y-6">
+      <!-- Today's TrainingPlan Exercises + Custom Exercise Search -->
+      <div class="sandow-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Today's Exercises &amp; Custom Search</h2>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Tap a planned lift to pre-fill targets &amp; rest timer, or search/add a custom exercise.</p>
+          </div>
+          <div id="planDayTabs" class="flex flex-wrap gap-1"></div>
+        </div>
+
+        <!-- Pre-loaded Exercises for Active Day -->
+        <div id="todayPlanExercises" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="text-xs text-zinc-500 col-span-full py-2">No quarterly TrainingPlan saved yet — use custom exercise search below or complete Intake.</div>
+        </div>
+
+        <!-- Hidden legacy select kept synced for quick keyboard accessibility -->
+        <select id="planExerciseSelect" class="hidden" aria-hidden="true">
+          <option value="">-- Select from active quarterly plan --</option>
+        </select>
+
+        <!-- Add Custom Exercise Search / Dropdown -->
+        <div class="pt-2 border-t border-zinc-200 dark:border-sandow-border flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <input
+            id="customExerciseSearch"
+            type="text"
+            list="exerciseCatalogList"
+            class="sandow-input flex-1 text-xs"
+            placeholder="Search or add custom exercise (e.g., Lateral Raise, Romanian Deadlift, Barbell Curl)..."
+          />
+          <datalist id="exerciseCatalogList"></datalist>
+          <button
+            id="addCustomExerciseBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-sandow-gold/70 text-amber-700 dark:text-sandow-gold hover:bg-sandow-gold hover:text-zinc-950 font-semibold text-xs transition shrink-0"
+          >
+            + Use Exercise
+          </button>
+        </div>
+      </div>
+
+      <!-- Set Logging Form (Large Touch-Friendly Steppers) -->
+      <div class="sandow-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Log Working Set</h2>
+            <!-- Subtle "Previous:" Hint -->
+            <button
+              id="previousLiftHint"
+              type="button"
+              class="hidden mt-0.5 text-[11px] font-mono text-amber-700 dark:text-sandow-gold hover:underline text-left"
+              title="Tap to copy previous weight & reps"
+            ></button>
+          </div>
+
+          <!-- kg / lb Toggle -->
+          <div class="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border p-0.5 text-xs font-bold">
+            <button type="button" id="unitKgBtn" class="px-3 py-1 rounded-lg bg-sandow-gold text-zinc-950 transition">kg</button>
+            <button type="button" id="unitLbBtn" class="px-3 py-1 rounded-lg text-zinc-500 dark:text-zinc-400 transition">lb</button>
+          </div>
+        </div>
+
+        <form id="liftLogForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftExerciseName">Exercise</label>
+              <input id="liftExerciseName" type="text" class="sandow-input font-semibold" placeholder="Incline Dumbbell Press" required />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftPrimaryMuscle">Primary Muscle Group</label>
+              <select id="liftPrimaryMuscle" class="sandow-input">
+                <option value="chest">Chest</option>
+                <option value="front_delts">Front Delts</option>
+                <option value="side_delts">Side Delts</option>
+                <option value="rear_delts">Rear Delts</option>
+                <option value="traps">Traps</option>
+                <option value="upper_back_lats">Upper Back / Lats</option>
+                <option value="lower_back">Lower Back</option>
+                <option value="biceps">Biceps</option>
+                <option value="triceps">Triceps</option>
+                <option value="forearms">Forearms</option>
+                <option value="abs_core">Abs / Core</option>
+                <option value="obliques">Obliques</option>
+                <option value="glutes">Glutes</option>
+                <option value="quads">Quads</option>
+                <option value="hamstrings">Hamstrings</option>
+                <option value="calves">Calves</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftSecondaryMuscles">Secondary Muscles (0.5x volume weight, comma-separated)</label>
+            <input id="liftSecondaryMuscles" type="text" class="sandow-input text-xs" placeholder="front_delts,triceps" />
+          </div>
+
+          <!-- Large Sweaty-Hand Steppers for Weight & Reps -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Weight Stepper -->
+            <div class="rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <label for="liftWeightInput" class="font-semibold text-zinc-600 dark:text-zinc-300">Weight (<span id="liftWeightUnitLabel">kg</span>)</label>
+                <span id="liftWeightStepHint" class="text-[10px] font-mono text-zinc-500">±2.5 kg</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="weightMinusBtn" class="stepper-btn" aria-label="Decrease weight">&#8722;</button>
+                <input
+                  id="liftWeightInput"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  value="60"
+                  class="sandow-input text-center text-xl font-black font-mono h-12"
+                  required
+                />
+                <button type="button" id="weightPlusBtn" class="stepper-btn" aria-label="Increase weight">+</button>
+              </div>
+            </div>
+
+            <!-- Reps Stepper -->
+            <div class="rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <label for="liftReps" class="font-semibold text-zinc-600 dark:text-zinc-300">Reps</label>
+                <span id="liftPlannedTargetHint" class="text-[10px] font-mono text-zinc-500">Set #<span id="liftSetNumInline">1</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="repsMinusBtn" class="stepper-btn" aria-label="Decrease reps">&#8722;</button>
+                <input
+                  id="liftReps"
+                  type="number"
+                  min="1"
+                  max="100"
+                  value="10"
+                  class="sandow-input text-center text-xl font-black font-mono h-12"
+                  required
+                />
+                <button type="button" id="repsPlusBtn" class="stepper-btn" aria-label="Increase reps">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Set #, RPE Quick Select, Planned Rest & Notes -->
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftSetNumber">Set #</label>
+              <input id="liftSetNumber" type="number" min="1" max="20" value="1" class="sandow-input font-mono text-center" required />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftRpe">RPE (optional)</label>
+              <input id="liftRpe" type="number" step="0.5" min="1" max="10" value="8" class="sandow-input font-mono text-center" placeholder="8.0" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftRestPlanned">Auto Rest (s)</label>
+              <input id="liftRestPlanned" type="number" min="15" max="600" value="90" class="sandow-input font-mono text-center" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1" for="liftNotes">Notes (optional)</label>
+            <input id="liftNotes" type="text" class="sandow-input text-xs" placeholder="Clean pause at bottom, bump +2.5kg next session" />
+          </div>
+
+          <button
+            id="liftSubmitBtn"
+            type="submit"
+            class="w-full py-3.5 rounded-2xl bg-sandow-gold hover:bg-amber-300 active:scale-[0.99] text-zinc-950 font-black text-base shadow transition"
+          >
+            Log Set &amp; Start Break Timer
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Lift Logs Table -->
+      <div class="sandow-card p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold">Recent Sets (Last 30 Days)</h2>
+          <span id="liftCountBadge" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">0 sets</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-sandow-border">
+              <tr>
+                <th class="py-2 pr-3">Exercise</th>
+                <th class="py-2 pr-3">Muscle</th>
+                <th class="py-2 pr-3">Set</th>
+                <th class="py-2 pr-3">Load</th>
+                <th class="py-2 pr-3">RPE</th>
+                <th class="py-2">Time</th>
+              </tr>
+            </thead>
+            <tbody id="liftLogsTableBody" class="divide-y divide-zinc-200/60 dark:divide-zinc-800/70">
+              <tr><td colspan="6" class="py-4 text-center text-zinc-500">No sets logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Circular Rest Counter + 10-Day Rolling Muscle Mannequin -->
+    <div class="lg:col-span-5 space-y-6">
+      <!-- Prominent Circular Break / Rest Counter -->
+      <div id="restTimerCard" class="sandow-card p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Break / Rest Timer</h2>
+            <p id="restModeSubtitle" class="text-[11px] text-zinc-500 dark:text-zinc-400">Countdown · Auto-starts after logging a set</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="restModeSwitchBtn"
+              type="button"
+              class="text-[11px] px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold font-medium"
+              title="Switch between Countdown and Stopwatch"
+            >
+              Stopwatch
+            </button>
+            <button
+              id="restSoundToggle"
+              type="button"
+              class="text-[11px] px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold font-medium"
+              title="Toggle completion audio beep & vibration"
+            >
+              Sound On
+            </button>
+          </div>
+        </div>
+
+        <!-- Circular SVG Progress Ring -->
+        <div class="flex flex-col items-center justify-center py-1">
+          <div id="restCircleWrap" class="relative w-44 h-44 flex items-center justify-center rounded-full transition">
+            <svg class="w-44 h-44 -rotate-90" viewBox="0 0 140 140" aria-hidden="true">
+              <circle
+                cx="70"
+                cy="70"
+                r="60"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+                class="text-zinc-200 dark:text-zinc-800"
+              />
+              <circle
+                id="restRingProgress"
+                cx="70"
+                cy="70"
+                r="60"
+                fill="none"
+                stroke="#f5c451"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-dasharray="376.99"
+                stroke-dashoffset="0"
+                class="transition-all duration-300"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <div id="restTimerDisplay" class="font-mono text-4xl font-black tracking-tight">01:30</div>
+              <div id="restTimerStatus" class="text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mt-0.5">Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Controls: -15s, Start/Pause, Reset, +15s -->
+        <div class="grid grid-cols-4 gap-2">
+          <button id="restMinus15" type="button" class="timer-ctrl-btn">-15s</button>
+          <button id="restTimerToggle" type="button" class="col-span-2 py-2.5 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-extrabold text-sm transition">
+            Start
+          </button>
+          <button id="restPlus15" type="button" class="timer-ctrl-btn">+15s</button>
+        </div>
+
+        <!-- Presets (60s, 90s, 120s, 180s) + Reset -->
+        <div class="grid grid-cols-5 gap-1.5">
+          <button type="button" data-preset="60" class="rest-preset-btn">60s</button>
+          <button type="button" data-preset="90" class="rest-preset-btn active">90s</button>
+          <button type="button" data-preset="120" class="rest-preset-btn">120s</button>
+          <button type="button" data-preset="180" class="rest-preset-btn">180s</button>
+          <button id="restTimerReset" type="button" class="rest-preset-btn text-red-400 border-red-500/30">Reset</button>
+        </div>
+      </div>
+
+      <!-- 10-Day Rolling Muscle Mannequin Card -->
+      <div class="sandow-card p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">10-Day Rolling Muscle Volume</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Primary = 1.0x · Secondary = 0.5x effective sets. Hover or tap any muscle.</p>
+          </div>
+          <span id="rolling10dSetsBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shrink-0">
+            0 sets / 10d
+          </span>
+        </div>
+
+        <div data-mannequin-scope="lifts">
+          {% include "partials/MannequinSvg.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,213 @@
+<!-- Dual-View Anatomical 16-Muscle Mannequin SVG (Front & Back) + Interactive Tooltip + 10-Day Volume Legend -->
+<div class="mannequin-component space-y-3">
+  <!-- Interactive Hover / Tap Tooltip Pill -->
+  <div class="mannequin-tooltip rounded-xl border border-zinc-200 dark:border-sandow-border bg-zinc-50 dark:bg-zinc-950/90 px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2 min-h-[44px]">
+    <div class="flex items-center gap-2">
+      <span class="mannequin-tooltip-swatch w-3 h-3 rounded-full border border-zinc-400 bg-white shrink-0"></span>
+      <span class="mannequin-tooltip-title font-semibold text-zinc-700 dark:text-zinc-200">Hover or tap any muscle</span>
+    </div>
+    <div class="mannequin-tooltip-detail text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+      10-day effective sets &amp; last trained date
+    </div>
+  </div>
+
+  <!-- Front & Back SVGs -->
+  <div class="mannequin-wrapper grid grid-cols-2 gap-3 items-start justify-items-center">
+    <!-- FRONT VIEW -->
+    <div class="flex flex-col items-center w-full">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">Front</span>
+      <svg viewBox="0 0 200 400" class="mannequin-svg w-full max-w-[185px] h-auto select-none" role="img" aria-label="Anterior anatomical muscle map">
+        <!-- Neutral Body Frame: Head, Neck Base, Pelvis, Knees, Hands, Feet -->
+        <ellipse cx="100" cy="28" rx="15" ry="20" class="body-outline" />
+        <path d="M91 46 L109 46 L112 60 L88 60 Z" class="body-outline" />
+        <path d="M77 182 L123 182 L117 204 L100 212 L83 204 Z" class="body-outline" />
+        <!-- Hands -->
+        <ellipse cx="32" cy="212" rx="7" ry="11" class="body-outline" />
+        <ellipse cx="168" cy="212" rx="7" ry="11" class="body-outline" />
+        <!-- Knees & Feet -->
+        <ellipse cx="82" cy="288" rx="10" ry="9" class="body-outline" />
+        <ellipse cx="118" cy="288" rx="10" ry="9" class="body-outline" />
+        <path d="M71 372 L89 372 L91 388 L68 388 Z" class="body-outline" />
+        <path d="M111 372 L129 372 L132 388 L109 388 Z" class="body-outline" />
+
+        <!-- 1. TRAPS (Front upper collar) -->
+        <g class="muscle-region" data-muscle="traps" data-label="Traps">
+          <path d="M64 67 Q79 59 91 52 L91 63 Q78 68 69 72 Z" />
+          <path d="M136 67 Q121 59 109 52 L109 63 Q122 68 131 72 Z" />
+          <title>Traps</title>
+        </g>
+
+        <!-- 2. SIDE DELTS (Outer cap visible from front) -->
+        <g class="muscle-region" data-muscle="side_delts" data-label="Side Delts">
+          <path d="M55 71 Q45 78 44 96 Q49 99 54 94 Q55 81 61 73 Z" />
+          <path d="M145 71 Q155 78 156 96 Q151 99 146 94 Q145 81 139 73 Z" />
+          <title>Side Delts</title>
+        </g>
+
+        <!-- 3. FRONT DELTS (Anterior head) -->
+        <g class="muscle-region" data-muscle="front_delts" data-label="Front Delts">
+          <path d="M61 70 Q71 71 71 84 Q66 96 55 96 Q54 81 61 70 Z" />
+          <path d="M139 70 Q129 71 129 84 Q134 96 145 96 Q146 81 139 70 Z" />
+          <title>Front Delts</title>
+        </g>
+
+        <!-- 4. CHEST (Pectoralis Major) -->
+        <g class="muscle-region" data-muscle="chest" data-label="Chest">
+          <path d="M72 72 Q86 68 98 74 L98 106 Q82 110 70 99 Q68 85 72 72 Z" />
+          <path d="M128 72 Q114 68 102 74 L102 106 Q118 110 130 99 Q132 85 128 72 Z" />
+          <title>Chest</title>
+        </g>
+
+        <!-- 5. UPPER BACK / LATS (Anterior V-taper flare) -->
+        <g class="muscle-region" data-muscle="upper_back_lats" data-label="Upper Back / Lats">
+          <path d="M69 102 L77 110 L75 136 L67 122 Z" />
+          <path d="M131 102 L123 110 L125 136 L133 122 Z" />
+          <title>Upper Back / Lats</title>
+        </g>
+
+        <!-- 6. BICEPS -->
+        <g class="muscle-region" data-muscle="biceps" data-label="Biceps">
+          <path d="M48 100 Q59 100 61 116 Q60 135 52 145 Q43 142 42 124 Q42 108 48 100 Z" />
+          <path d="M152 100 Q141 100 139 116 Q140 135 148 145 Q157 142 158 124 Q158 108 152 100 Z" />
+          <title>Biceps</title>
+        </g>
+
+        <!-- 7. FOREARMS (Anterior) -->
+        <g class="muscle-region" data-muscle="forearms" data-label="Forearms">
+          <path d="M42 148 Q51 146 53 156 Q49 180 41 199 L32 197 Q34 172 42 148 Z" />
+          <path d="M158 148 Q149 146 147 156 Q151 180 159 199 L168 197 Q166 172 158 148 Z" />
+          <title>Forearms</title>
+        </g>
+
+        <!-- 8. ABS / CORE (Rectus Abdominis) -->
+        <g class="muscle-region" data-muscle="abs_core" data-label="Abs / Core">
+          <rect x="87" y="110" width="12" height="15" rx="3" />
+          <rect x="101" y="110" width="12" height="15" rx="3" />
+          <rect x="87" y="128" width="12" height="15" rx="3" />
+          <rect x="101" y="128" width="12" height="15" rx="3" />
+          <rect x="88" y="146" width="11" height="15" rx="3" />
+          <rect x="101" y="146" width="11" height="15" rx="3" />
+          <path d="M89 164 L111 164 L106 180 L94 180 Z" />
+          <title>Abs / Core</title>
+        </g>
+
+        <!-- 9. OBLIQUES (External flanks) -->
+        <g class="muscle-region" data-muscle="obliques" data-label="Obliques">
+          <path d="M75 112 L84 114 L84 176 L76 174 Q71 144 75 112 Z" />
+          <path d="M125 112 L116 114 L116 176 L124 174 Q129 144 125 112 Z" />
+          <title>Obliques</title>
+        </g>
+
+        <!-- 10. QUADS (Quadriceps) -->
+        <g class="muscle-region" data-muscle="quads" data-label="Quads">
+          <path d="M74 196 Q86 206 96 214 L93 278 Q82 284 72 276 Q66 238 74 196 Z" />
+          <path d="M126 196 Q114 206 104 214 L107 278 Q118 284 128 276 Q134 238 126 196 Z" />
+          <title>Quads</title>
+        </g>
+
+        <!-- 11. CALVES (Anterior lower-leg flare) -->
+        <g class="muscle-region" data-muscle="calves" data-label="Calves">
+          <path d="M73 300 Q82 296 90 302 Q92 332 86 368 L75 368 Q68 332 73 300 Z" />
+          <path d="M127 300 Q118 296 110 302 Q108 332 114 368 L125 368 Q132 332 127 300 Z" />
+          <title>Calves</title>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BACK VIEW -->
+    <div class="flex flex-col items-center w-full">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">Back</span>
+      <svg viewBox="0 0 200 400" class="mannequin-svg w-full max-w-[185px] h-auto select-none" role="img" aria-label="Posterior anatomical muscle map">
+        <!-- Neutral Body Frame: Head, Hands, Knees Back, Feet -->
+        <ellipse cx="100" cy="28" rx="15" ry="20" class="body-outline" />
+        <path d="M91 46 L109 46 L112 56 L88 56 Z" class="body-outline" />
+        <ellipse cx="32" cy="212" rx="7" ry="11" class="body-outline" />
+        <ellipse cx="168" cy="212" rx="7" ry="11" class="body-outline" />
+        <path d="M71 372 L89 372 L91 388 L68 388 Z" class="body-outline" />
+        <path d="M111 372 L129 372 L132 388 L109 388 Z" class="body-outline" />
+
+        <!-- 1. TRAPS (Posterior diamond) -->
+        <g class="muscle-region" data-muscle="traps" data-label="Traps">
+          <path d="M90 52 L110 52 L134 69 L100 110 L66 69 Z" />
+          <title>Traps</title>
+        </g>
+
+        <!-- 2. SIDE DELTS (Outer cap visible from back) -->
+        <g class="muscle-region" data-muscle="side_delts" data-label="Side Delts">
+          <path d="M55 71 Q45 78 44 96 Q49 99 54 94 Q55 81 61 73 Z" />
+          <path d="M145 71 Q155 78 156 96 Q151 99 146 94 Q145 81 139 73 Z" />
+          <title>Side Delts</title>
+        </g>
+
+        <!-- 3. REAR DELTS (Posterior head) -->
+        <g class="muscle-region" data-muscle="rear_delts" data-label="Rear Delts">
+          <path d="M61 70 Q71 72 72 86 Q67 96 55 96 Q54 81 61 70 Z" />
+          <path d="M139 70 Q129 72 128 86 Q133 96 145 96 Q146 81 139 70 Z" />
+          <title>Rear Delts</title>
+        </g>
+
+        <!-- 4. UPPER BACK / LATS (Rhomboids + Latissimus Dorsi wings) -->
+        <g class="muscle-region" data-muscle="upper_back_lats" data-label="Upper Back / Lats">
+          <path d="M69 88 L98 112 L97 138 L78 144 Q66 122 69 88 Z" />
+          <path d="M131 88 L102 112 L103 138 L122 144 Q134 122 131 88 Z" />
+          <title>Upper Back / Lats</title>
+        </g>
+
+        <!-- 5. LOWER BACK (Spinal Erectors) -->
+        <g class="muscle-region" data-muscle="lower_back" data-label="Lower Back">
+          <path d="M82 143 L98 140 L98 175 L82 173 Z" />
+          <path d="M118 143 L102 140 L102 175 L118 173 Z" />
+          <title>Lower Back</title>
+        </g>
+
+        <!-- 6. TRICEPS -->
+        <g class="muscle-region" data-muscle="triceps" data-label="Triceps">
+          <path d="M48 100 Q59 100 61 118 Q60 136 52 145 Q43 142 42 124 Q42 108 48 100 Z" />
+          <path d="M152 100 Q141 100 139 118 Q140 136 148 145 Q157 142 158 124 Q158 108 152 100 Z" />
+          <title>Triceps</title>
+        </g>
+
+        <!-- 7. FOREARMS (Posterior) -->
+        <g class="muscle-region" data-muscle="forearms" data-label="Forearms">
+          <path d="M42 148 Q51 146 53 156 Q49 180 41 199 L32 197 Q34 172 42 148 Z" />
+          <path d="M158 148 Q149 146 147 156 Q151 180 159 199 L168 197 Q166 172 158 148 Z" />
+          <title>Forearms</title>
+        </g>
+
+        <!-- 8. GLUTES -->
+        <g class="muscle-region" data-muscle="glutes" data-label="Glutes">
+          <path d="M74 176 Q87 174 98 180 L98 216 Q82 220 71 206 Q68 190 74 176 Z" />
+          <path d="M126 176 Q113 174 102 180 L102 216 Q118 220 129 206 Q132 190 126 176 Z" />
+          <title>Glutes</title>
+        </g>
+
+        <!-- 9. HAMSTRINGS -->
+        <g class="muscle-region" data-muscle="hamstrings" data-label="Hamstrings">
+          <path d="M72 216 Q86 222 96 220 L93 284 Q81 288 72 280 Q68 248 72 216 Z" />
+          <path d="M128 216 Q114 222 104 220 L107 284 Q119 288 128 280 Q132 248 128 216 Z" />
+          <title>Hamstrings</title>
+        </g>
+
+        <!-- 10. CALVES (Gastrocnemius & Soleus) -->
+        <g class="muscle-region" data-muscle="calves" data-label="Calves">
+          <path d="M72 296 Q82 290 92 298 Q95 328 86 368 L76 368 Q66 328 72 296 Z" />
+          <path d="M128 296 Q118 290 108 298 Q105 328 114 368 L124 368 Q134 328 128 296 Z" />
+          <title>Calves</title>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Clean Continuous 10-Day Volume Color Legend -->
+  <div class="mannequin-heatmap-legend pt-1 space-y-1">
+    <div
+      class="h-2.5 w-full rounded-full border border-zinc-300 dark:border-zinc-700"
+      style="background: linear-gradient(90deg, #FFFFFF 0%, #FBCFE8 15%, #F472B6 50%, #DC2626 100%);"
+    ></div>
+    <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+      <span>0 sets (Rested)</span>
+      <span>1–5 (Low)</span>
+      <span>10+ sets (High)</span>
+    </div>
+  </div>
+</div>

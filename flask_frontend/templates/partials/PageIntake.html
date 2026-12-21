@@ -1,0 +1,270 @@
+<div class="space-y-5">
+  <!-- Quarterly Intake Status Header Bar -->
+  <div class="sandow-card p-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg font-bold">Quarterly Intake &amp; Sandow Calibration</h1>
+        <span id="intakeStatusPill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-sandow-gold border border-amber-500/30">
+          Checking schedule...
+        </span>
+      </div>
+      <p id="intakeStatusSubtext" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+        Chat with your AI coach to collect goals, measurements, schedule &amp; equipment, or run a Eugen Sandow photo assessment.
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        id="rerunIntakeBtn"
+        type="button"
+        class="px-3.5 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-semibold transition flex items-center gap-1.5"
+      >
+        <span aria-hidden="true">&#8635;</span>
+        <span>Rerun Quarterly Intake</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Workspace -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- LEFT COLUMN: Conversational AI Coach Chat + Draft Approval / Saved Plan -->
+    <div class="lg:col-span-7 space-y-6">
+      <!-- Conversational Intake Chat Card -->
+      <div class="sandow-card flex flex-col overflow-hidden">
+        <!-- Coach Header & 6-Pillar Progress Strip -->
+        <div class="p-4 border-b border-zinc-200 dark:border-sandow-border space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sandow-gold to-sandow-bronze text-zinc-950 font-black text-xs flex items-center justify-center">
+                AI
+              </div>
+              <div>
+                <div class="text-sm font-bold leading-tight">SandowOS Intake Coach</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Stateful quarterly onboarding interviewer</div>
+              </div>
+            </div>
+            <span id="intakeCompletionCounter" class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300">
+              0 / 6 pillars
+            </span>
+          </div>
+
+          <!-- Live 6-Pillar Collected Progress Strip -->
+          <div id="intakePillarStrip" class="flex flex-wrap gap-1.5 text-[10px]">
+            <span data-pillar="goal" class="pillar-pill">Goal</span>
+            <span data-pillar="measurements" class="pillar-pill">Measurements &amp; Wrist</span>
+            <span data-pillar="schedule" class="pillar-pill">Hours &amp; Days/Wk</span>
+            <span data-pillar="equipment" class="pillar-pill">Equipment</span>
+            <span data-pillar="isolation_machines" class="pillar-pill">Isolation Machines</span>
+            <span data-pillar="compound_lifts" class="pillar-pill">Compound Lifts</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Chat Messages Area -->
+        <div
+          id="intakeChatMessages"
+          class="p-4 space-y-3 h-[360px] sm:h-[410px] overflow-y-auto scroll-smooth bg-zinc-50/60 dark:bg-zinc-950/40"
+          aria-live="polite"
+        ></div>
+
+        <!-- Animated Typing Indicator -->
+        <div id="intakeTypingIndicator" class="hidden px-4 py-2 bg-zinc-50/60 dark:bg-zinc-950/40 border-t border-zinc-200/50 dark:border-zinc-800/50">
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-2xl rounded-bl-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400">
+            <span>Coach is thinking</span>
+            <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+        </div>
+
+        <!-- Dynamic Guided Quick-Reply Chips Panel -->
+        <div id="intakeQuickReplies" class="hidden px-4 py-3 border-t border-zinc-200 dark:border-sandow-border bg-zinc-100/70 dark:bg-zinc-900/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="intakeQuickReplyLabel" class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-sandow-gold">
+              Quick Replies
+            </span>
+            <button
+              id="intakeMultiSendBtn"
+              type="button"
+              class="hidden px-3 py-1 rounded-lg bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-bold text-xs transition"
+            >
+              Send Selected (0)
+            </button>
+          </div>
+          <div id="intakeQuickReplyChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Chat Input Composer -->
+        <form id="intakeChatForm" class="p-3 border-t border-zinc-200 dark:border-sandow-border bg-white dark:bg-sandow-panel flex items-center gap-2">
+          <input
+            id="intakeChatInput"
+            type="text"
+            class="sandow-input flex-1"
+            placeholder="Reply to your coach (e.g., 180cm, 80kg, wrist 17.5cm, chest 105cm, waist 81cm)..."
+            autocomplete="off"
+          />
+          <button
+            id="intakeChatSendBtn"
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-bold text-sm transition shrink-0"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+
+      <!-- Completion Step: Draft Quarterly Training Plan Ready for Approval -->
+      <div id="intakeDraftPlanCard" class="hidden sandow-card p-5 border-2 border-sandow-gold/70 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-sandow-gold text-zinc-950 mb-1">
+              Quarterly Plan Ready
+            </span>
+            <h2 class="text-base font-bold">Review &amp; Approve Your Quarterly Training Plan</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">
+              Tailored to your goal, schedule, equipment, and Eugen Sandow proportion priorities.
+            </p>
+          </div>
+          <span id="draftQuarterBadge" class="text-xs font-mono text-amber-600 dark:text-sandow-gold"></span>
+        </div>
+
+        <div id="draftPlanDaysContainer" class="space-y-3"></div>
+
+        <div class="pt-3 border-t border-zinc-200 dark:border-sandow-border flex flex-wrap items-center justify-between gap-3">
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">
+            Approving saves to <code>Profile</code> &amp; <code>TrainingPlan</code>, sets <code>next_intake_due</code> to +90 days, and opens Track Lifts.
+          </p>
+          <button
+            id="approvePlanBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-extrabold text-sm shadow transition"
+          >
+            Approve &amp; Save Plan &#8594;
+          </button>
+        </div>
+      </div>
+
+      <!-- Currently Approved Active Quarterly Training Plan -->
+      <div id="savedPlanCard" class="sandow-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Active Quarterly Training Plan</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Loaded from your private <code>TrainingPlan</code> Sheet tab.</p>
+          </div>
+          <span id="planQuarterLabel" class="text-xs font-mono text-amber-600 dark:text-sandow-gold">—</span>
+        </div>
+        <div id="trainingPlanContainer" class="space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
+          Complete the intake conversation above to generate and approve your quarterly split.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Photo Upload & Eugen Sandow ("Golden Cut") Assessment Card -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="sandow-card p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">Eugen Sandow Assessment</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">
+              Upload a front/side physique photo &amp; measurements for your "Golden Cut" comparison.
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="sandowHarmonyScore" class="text-2xl font-black text-amber-600 dark:text-sandow-gold leading-none">--</div>
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-0.5">Harmony / 100</div>
+          </div>
+        </div>
+
+        <!-- Photo Picker + Preview -->
+        <div class="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-3 bg-zinc-50/70 dark:bg-zinc-950/60 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="visionPhotoInput" class="text-xs font-semibold">Front / Side Physique Photo (optional)</label>
+            <span class="text-[10px] text-zinc-500">Auto-compressed &#8804; 1024px JPEG</span>
+          </div>
+          <input
+            id="visionPhotoInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="sandow-input text-xs"
+          />
+          <div id="visionPhotoPreviewWrap" class="hidden flex items-center gap-3 pt-1">
+            <img id="visionPhotoPreview" src="" alt="Physique photo preview" class="w-16 h-20 object-cover rounded-lg border border-zinc-700" />
+            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 space-y-1 flex-1">
+              <div id="visionPhotoMeta" class="font-mono text-zinc-300">Ready</div>
+              <div>Saved privately to <code>SandowOS_Photos</code> in your Google Drive.</div>
+              <button id="visionPhotoClearBtn" type="button" class="text-red-400 hover:underline text-[11px]">Remove photo</button>
+            </div>
+          </div>
+          <select id="visionPoseSelect" class="sandow-input text-xs">
+            <option value="Front relaxed pose">Pose: Front Relaxed</option>
+            <option value="Side profile relaxed pose">Pose: Side Profile</option>
+            <option value="Front and side check-in">Pose: Front &amp; Side Composite</option>
+            <option value="Back relaxed pose">Pose: Back Relaxed</option>
+          </select>
+        </div>
+
+        <!-- Compact Anthropometric Inputs (Synced with Chat & Profile) -->
+        <details id="sandowMeasurementsDetails" class="rounded-xl border border-zinc-200 dark:border-sandow-border bg-zinc-50/60 dark:bg-zinc-950/50 p-3" open>
+          <summary class="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-sandow-gold cursor-pointer select-none">
+            Body Measurements (cm / kg) — Wrist Anchors Ideal
+          </summary>
+          <div class="grid grid-cols-3 gap-2 pt-3">
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Wrist (cm) *</label><input id="m_wrist_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="17.5" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Height (cm)</label><input id="m_height_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="180" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Weight (kg)</label><input id="m_weight_kg" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="80" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Chest (cm)</label><input id="m_chest_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="105" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Waist (cm)</label><input id="m_waist_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="81" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Hips (cm)</label><input id="m_hips_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="96" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Neck (cm)</label><input id="m_neck_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="39" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Bicep L</label><input id="m_bicep_left_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="37" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Bicep R</label><input id="m_bicep_right_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="37.5" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Forearm</label><input id="m_forearm_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="31" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Thigh</label><input id="m_thigh_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="58" /></div>
+            <div><label class="block text-[10px] text-zinc-500 mb-0.5">Calf</label><input id="m_calf_cm" type="number" step="0.1" class="sandow-input text-xs py-1.5" placeholder="37" /></div>
+          </div>
+        </details>
+
+        <button
+          id="visionAnalyzeBtn"
+          type="button"
+          class="w-full py-2.5 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-bold text-sm transition"
+        >
+          Run Eugen Sandow Assessment
+        </button>
+
+        <!-- Priority Focus Areas & V-Taper Strip -->
+        <div id="sandowPriorityStrip" class="hidden flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
+        <!-- Actual vs. Sandow Ideal ("Golden Cut") Comparison Table -->
+        <div id="sandowTableWrap" class="hidden overflow-x-auto rounded-xl border border-zinc-200 dark:border-sandow-border">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+              <tr>
+                <th class="py-2 px-2.5">Part</th>
+                <th class="py-2 px-2 text-right">Actual</th>
+                <th class="py-2 px-2 text-right">Ideal</th>
+                <th class="py-2 px-2 text-right">% Ideal</th>
+                <th class="py-2 px-2.5 text-right">Priority</th>
+              </tr>
+            </thead>
+            <tbody id="sandowComparisonBody" class="divide-y divide-zinc-200/70 dark:divide-zinc-800/80"></tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Mannequin Map -->
+        <div class="pt-1">
+          <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mb-2 flex items-center justify-between">
+            <span>Proportion Heatmap</span>
+            <span><span class="text-red-400">&#9679;</span> Priority · <span class="text-emerald-400">&#9679;</span> On Target · <span class="text-blue-400">&#9679;</span> Dominant</span>
+          </div>
+          <div data-mannequin-scope="intake">
+            {% include "partials/MannequinSvg.html" %}
+          </div>
+        </div>
+
+        <!-- Visual Assessment Notes, Posture Cues & Disclaimer -->
+        <div id="visionResultBox" class="hidden p-3.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-sandow-border space-y-2 text-xs">
+          <div id="visionAssessmentText" class="whitespace-pre-line leading-relaxed"></div>
+          <ul id="visionObservationsList" class="list-disc pl-4 space-y-1 text-zinc-600 dark:text-zinc-300"></ul>
+          <p id="visionDisclaimerText" class="text-[10px] text-zinc-500 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800 italic"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

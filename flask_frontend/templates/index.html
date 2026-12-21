@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SandowOS — Classical Fitness OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              sandow: {
+                gold: '#f5c451',
+                bronze: '#c89b3c',
+                obsidian: '#09090b',
+                panel: '#18181b',
+                border: '#27272a',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-sandow-obsidian dark:text-zinc-100 min-h-screen antialiased selection:bg-sandow-gold selection:text-zinc-950 transition-colors">
+    <!-- Desktop Persistent Left Sidebar -->
+    <aside
+      class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 md:left-0 z-30 border-r border-zinc-200 dark:border-sandow-border bg-white dark:bg-sandow-panel/95 backdrop-blur"
+      aria-label="Sidebar navigation"
+    >
+      <!-- Brand -->
+      <div class="h-16 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-sandow-border">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sandow-gold to-sandow-bronze text-zinc-950 font-black flex items-center justify-center shadow">
+            S
+          </div>
+          <div>
+            <div class="text-sm font-bold tracking-tight leading-tight">SandowOS</div>
+            <div class="text-[10px] uppercase tracking-widest text-amber-600 dark:text-sandow-gold/80">Grecian Ideal OS</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle-btn p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-sandow-gold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+          title="Toggle dark/light theme"
+          aria-label="Toggle theme"
+        >
+          <span class="theme-icon text-sm" aria-hidden="true">&#9790;</span>
+        </button>
+      </div>
+
+      <!-- 4-Page Desktop Navigation -->
+      <nav class="flex-1 px-3 py-4 space-y-1">
+        <button type="button" data-nav="intake" class="nav-btn sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Intake</span>
+        </button>
+        <button type="button" data-nav="lifts" class="nav-btn sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h2v4H4v-4zm14 0h2v4h-2v-4zM7 8h2v8H7V8zm8 0h2v8h-2V8zM9 11h6v2H9v-2z"/></svg>
+          <span>Track Lifts</span>
+        </button>
+        <button type="button" data-nav="nutrition" class="nav-btn sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.7-6 6 0 2.6 1.7 4.8 4 5.6M12 3c3.5 0 6 2.7 6 6 0 2.6-1.7 4.8-4 5.6"/></svg>
+          <span>Nutrition</span>
+        </button>
+        <button type="button" data-nav="analytics" class="nav-btn sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span>Analytics</span>
+        </button>
+      </nav>
+
+      <!-- Private Drive Links + Connection Indicator + User Badge + Sign Out -->
+      <div class="p-3 border-t border-zinc-200 dark:border-sandow-border space-y-2.5">
+        <div class="flex items-center gap-1.5">
+          <a
+            id="sheetLinkDesktop"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden flex-1 text-center text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-sandow-border hover:border-sandow-gold/70 text-zinc-600 dark:text-zinc-300 hover:text-amber-600 dark:hover:text-sandow-gold transition"
+          >
+            SandowOS_DB &#8599;
+          </a>
+          <a
+            id="folderLinkDesktop"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-sandow-border hover:border-sandow-gold/70 text-zinc-600 dark:text-zinc-300 hover:text-amber-600 dark:hover:text-sandow-gold transition"
+            title="Open SandowOS Fitness Data folder in Drive"
+          >
+            Drive &#8599;
+          </a>
+        </div>
+
+        <!-- Subtle Connection Status Indicator -->
+        <button
+          type="button"
+          class="connection-status-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400 hover:border-sandow-gold/50 transition"
+          title="Click to re-check Drive Sheet and AI backend connectivity"
+        >
+          <span class="flex items-center gap-2">
+            <span class="conn-dot w-2 h-2 rounded-full bg-zinc-500 animate-pulse"></span>
+            <span class="conn-label">Connecting...</span>
+          </span>
+          <span class="conn-latency font-mono text-[10px] text-zinc-500"></span>
+        </button>
+
+        <!-- Signed-in User Avatar & Email Badge -->
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800/80">
+          <div class="user-avatar-slot w-9 h-9 rounded-full bg-gradient-to-br from-sandow-gold to-sandow-bronze text-zinc-950 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+            {{ user.initials if user else 'SO' }}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="user-display-name text-xs font-semibold truncate">{{ user.display_name if user else 'Loading...' }}</div>
+            <div class="user-email-badge text-[10px] text-zinc-500 dark:text-zinc-400 truncate">{{ user.email if user else 'Signing in...' }}</div>
+            <div class="user-goal-badge text-[9px] uppercase tracking-wider text-amber-600 dark:text-sandow-gold/80 truncate"></div>
+          </div>
+          <form method="post" action="{{ url_for('logout') }}" class="shrink-0">
+            <button
+              type="submit"
+              class="p-1.5 rounded-lg text-zinc-500 hover:text-red-500 hover:bg-red-500/10 transition"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sticky Top Header -->
+    <header class="md:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between border-b border-zinc-200 dark:border-sandow-border bg-white/95 dark:bg-sandow-obsidian/95 backdrop-blur">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sandow-gold to-sandow-bronze text-zinc-950 font-black text-sm flex items-center justify-center">
+          S
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight">SandowOS</div>
+          <button type="button" class="connection-status-btn flex items-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400">
+            <span class="conn-dot w-1.5 h-1.5 rounded-full bg-zinc-500 animate-pulse"></span>
+            <span class="conn-label">Connecting...</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          id="sheetLinkMobile"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden text-[11px] px-2 py-1 rounded-lg border border-zinc-200 dark:border-sandow-border text-zinc-600 dark:text-zinc-300"
+        >
+          DB &#8599;
+        </a>
+        <button
+          type="button"
+          class="theme-toggle-btn p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400"
+          aria-label="Toggle theme"
+        >
+          <span class="theme-icon text-sm" aria-hidden="true">&#9790;</span>
+        </button>
+        <div class="flex items-center gap-1.5 pl-1">
+          <div class="user-avatar-slot w-7 h-7 rounded-full bg-gradient-to-br from-sandow-gold to-sandow-bronze text-zinc-950 font-bold text-[10px] flex items-center justify-center overflow-hidden">
+            {{ user.initials if user else 'SO' }}
+          </div>
+          <form method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="text-[11px] px-2 py-1 rounded-lg border border-zinc-200 dark:border-sandow-border text-zinc-500 hover:text-red-400" title="Sign out">
+              Out
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Shell -->
+    <div class="md:pl-64 min-h-screen flex flex-col">
+      <!-- Quarterly Intake Reminder Banner -->
+      <div id="quarterlyReminderBanner" class="hidden border-b border-amber-500/30 bg-amber-500/10 dark:bg-sandow-gold/10 px-4 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-900 dark:text-amber-100">
+            <span class="inline-flex w-2 h-2 rounded-full bg-sandow-gold shrink-0"></span>
+            <span id="quarterlyReminderText">Your quarterly Sandow proportion reassessment is due.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="quarterlyReminderCta"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-bold text-xs transition"
+            >
+              Open Intake
+            </button>
+            <button
+              id="quarterlyReminderDismiss"
+              type="button"
+              class="px-2 py-1 rounded-lg text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              aria-label="Dismiss reminder"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap Loading State -->
+      <div id="globalLoading" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
+        <div class="sandow-card p-5 flex items-center gap-3">
+          <div class="spinner"></div>
+          <div>
+            <div class="text-sm font-medium">Connecting to your private Google Drive...</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400">Checking <code>SandowOS Fitness Data/SandowOS_DB</code> and AI coach health.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Modular Pages -->
+      <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-8 hidden">
+        <section id="page-intake" class="page-section">
+          {% include 'partials/PageIntake.html' %}
+        </section>
+
+        <section id="page-lifts" class="page-section hidden">
+          {% include 'partials/PageLifts.html' %}
+        </section>
+
+        <section id="page-nutrition" class="page-section hidden">
+          {% include 'partials/PageNutrition.html' %}
+        </section>
+
+        <section id="page-analytics" class="page-section hidden">
+          {% include 'partials/PageAnalytics.html' %}
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Persistent Bottom Navigation Bar -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-200 dark:border-sandow-border bg-white/95 dark:bg-sandow-panel/95 backdrop-blur mobile-bottom-nav"
+      aria-label="Mobile bottom navigation"
+    >
+      <div class="grid grid-cols-4 gap-1 px-2 py-1.5">
+        <button type="button" data-nav="intake" class="nav-btn mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Intake</span>
+        </button>
+        <button type="button" data-nav="lifts" class="nav-btn mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h2v4H4v-4zm14 0h2v4h-2v-4zM7 8h2v8H7V8zm8 0h2v8h-2V8zM9 11h6v2H9v-2z"/></svg>
+          <span>Track Lifts</span>
+        </button>
+        <button type="button" data-nav="nutrition" class="nav-btn mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.7-6 6 0 2.6 1.7 4.8 4 5.6M12 3c3.5 0 6 2.7 6 6 0 2.6-1.7 4.8-4 5.6"/></svg>
+          <span>Nutrition</span>
+        </button>
+        <button type="button" data-nav="analytics" class="nav-btn mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span>Analytics</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification Stack -->
+    <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

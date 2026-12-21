@@ -1,0 +1,597 @@
+<div class="space-y-5">
+  <!-- Top Header & Date Selector Bar -->
+  <div class="sandow-card p-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg font-bold">Nutrition &amp; AI Macro Logger</h1>
+        <span id="nutritionDayMealCount" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          0 meals
+        </span>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+        Snap a meal photo, describe what you ate, or combine both. Review &amp; tweak AI estimates before saving to <code>NutritionLogs</code>.
+      </p>
+    </div>
+
+    <!-- Date Picker Navigator (Browse Today or Past Days) -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button
+        id="nutritionPrevDayBtn"
+        type="button"
+        class="px-2.5 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-bold transition"
+        title="Previous day"
+        aria-label="Previous day"
+      >
+        &#8249;
+      </button>
+      <input
+        id="nutritionDatePicker"
+        type="date"
+        class="sandow-input text-xs py-1.5 w-auto font-mono"
+        aria-label="Select nutrition date"
+      />
+      <button
+        id="nutritionNextDayBtn"
+        type="button"
+        class="px-2.5 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-bold transition"
+        title="Next day"
+        aria-label="Next day"
+      >
+        &#8250;
+      </button>
+      <button
+        id="nutritionTodayBtn"
+        type="button"
+        class="hidden px-3 py-1.5 rounded-xl bg-sandow-gold/20 border border-sandow-gold/50 text-amber-700 dark:text-sandow-gold hover:bg-sandow-gold hover:text-zinc-950 text-xs font-bold transition"
+      >
+        Today
+      </button>
+      <button
+        id="nutritionTargetsToggleBtn"
+        type="button"
+        class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-semibold transition"
+      >
+        Targets
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Daily Macro Targets Editor -->
+  <div id="nutritionTargetsPanel" class="hidden sandow-card p-4 border-amber-500/40 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-sm font-bold">Daily Macro Targets</h2>
+        <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Auto-calibrated from your Profile weight &amp; goal. Override anytime.</p>
+      </div>
+      <button
+        id="nutritionResetTargetsBtn"
+        type="button"
+        class="text-xs text-amber-600 dark:text-sandow-gold hover:underline font-medium"
+      >
+        Reset to Profile Defaults
+      </button>
+    </div>
+    <form id="nutritionTargetsForm" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end">
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1" for="targetCalInput">Calories (kcal)</label>
+        <input id="targetCalInput" type="number" min="800" max="8000" step="10" class="sandow-input text-xs font-mono" required />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1" for="targetProInput">Protein (g)</label>
+        <input id="targetProInput" type="number" min="30" max="500" step="1" class="sandow-input text-xs font-mono" required />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1" for="targetCarbInput">Carbs (g)</label>
+        <input id="targetCarbInput" type="number" min="0" max="1000" step="1" class="sandow-input text-xs font-mono" required />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1" for="targetFatInput">Fat (g)</label>
+        <input id="targetFatInput" type="number" min="15" max="300" step="1" class="sandow-input text-xs font-mono" required />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1" for="targetFibInput">Fiber (g)</label>
+        <input id="targetFibInput" type="number" min="10" max="120" step="1" class="sandow-input text-xs font-mono" required />
+      </div>
+      <button
+        type="submit"
+        class="py-2 px-3 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-bold text-xs transition"
+      >
+        Save Targets
+      </button>
+    </form>
+  </div>
+
+  <!-- Top Daily Summary: Macro Progress Rings & Bars -->
+  <div class="sandow-card p-4 sm:p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 id="nutritionSummaryHeading" class="text-base font-bold">Today's Macro Summary</h2>
+        <p id="nutritionSummarySubtext" class="text-[11px] text-zinc-500 dark:text-zinc-400">Progress toward daily calorie &amp; macronutrient targets</p>
+      </div>
+      <span id="nutritionCalorieSplitBadge" class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+        P 0% · C 0% · F 0%
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+      <!-- Featured Calories Circular Progress Ring -->
+      <div class="lg:col-span-4 flex items-center gap-4 p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border">
+        <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="8" class="text-zinc-200 dark:text-zinc-800" />
+            <circle
+              id="calRingProgress"
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              stroke="#f5c451"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-dasharray="263.89"
+              stroke-dashoffset="263.89"
+              class="macro-ring-stroke"
+            />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <div id="macroCalPct" class="font-mono text-sm font-black text-amber-600 dark:text-sandow-gold">0%</div>
+            <div class="text-[9px] uppercase tracking-wider text-zinc-500">kcal</div>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Calories</div>
+          <div class="flex items-baseline gap-1.5 flex-wrap">
+            <span id="macroCalTotal" class="text-2xl font-black font-mono text-amber-600 dark:text-sandow-gold leading-none">0</span>
+            <span id="macroCalTargetLabel" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">/ 2400 kcal</span>
+          </div>
+          <div id="macroCalRemaining" class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">2400 kcal remaining</div>
+        </div>
+      </div>
+
+      <!-- 4 Macro Mini-Rings & Progress Bars: Protein, Carbs, Fat, Fiber -->
+      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Protein -->
+        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Protein</span>
+            <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" class="text-zinc-200 dark:text-zinc-800" />
+                <circle id="ringProtein" cx="20" cy="20" r="16" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" class="macro-ring-stroke" />
+              </svg>
+              <span id="pctProtein" class="absolute text-[9px] font-mono font-bold">0%</span>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span id="macroProteinTotal" class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">0g</span>
+            <span id="macroProteinTarget" class="text-[10px] font-mono text-zinc-500">/ 160g</span>
+          </div>
+          <div class="macro-bar-track">
+            <div id="barProtein" class="macro-bar-fill bg-emerald-500" style="width: 0%"></div>
+          </div>
+          <div id="remProtein" class="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">160g left</div>
+        </div>
+
+        <!-- Carbs -->
+        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Carbs</span>
+            <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" class="text-zinc-200 dark:text-zinc-800" />
+                <circle id="ringCarbs" cx="20" cy="20" r="16" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" class="macro-ring-stroke" />
+              </svg>
+              <span id="pctCarbs" class="absolute text-[9px] font-mono font-bold">0%</span>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span id="macroCarbsTotal" class="text-lg font-black font-mono text-sky-600 dark:text-sky-400">0g</span>
+            <span id="macroCarbsTarget" class="text-[10px] font-mono text-zinc-500">/ 280g</span>
+          </div>
+          <div class="macro-bar-track">
+            <div id="barCarbs" class="macro-bar-fill bg-sky-400" style="width: 0%"></div>
+          </div>
+          <div id="remCarbs" class="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">280g left</div>
+        </div>
+
+        <!-- Fat -->
+        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Fat</span>
+            <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" class="text-zinc-200 dark:text-zinc-800" />
+                <circle id="ringFat" cx="20" cy="20" r="16" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" class="macro-ring-stroke" />
+              </svg>
+              <span id="pctFat" class="absolute text-[9px] font-mono font-bold">0%</span>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span id="macroFatTotal" class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">0g</span>
+            <span id="macroFatTarget" class="text-[10px] font-mono text-zinc-500">/ 70g</span>
+          </div>
+          <div class="macro-bar-track">
+            <div id="barFat" class="macro-bar-fill bg-amber-400" style="width: 0%"></div>
+          </div>
+          <div id="remFat" class="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">70g left</div>
+        </div>
+
+        <!-- Fiber -->
+        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Fiber</span>
+            <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+              <svg class="w-9 h-9 -rotate-90" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" class="text-zinc-200 dark:text-zinc-800" />
+                <circle id="ringFiber" cx="20" cy="20" r="16" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" class="macro-ring-stroke" />
+              </svg>
+              <span id="pctFiber" class="absolute text-[9px] font-mono font-bold">0%</span>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span id="macroFiberTotal" class="text-lg font-black font-mono text-purple-600 dark:text-purple-400">0g</span>
+            <span id="macroFiberTarget" class="text-[10px] font-mono text-zinc-500">/ 35g</span>
+          </div>
+          <div class="macro-bar-track">
+            <div id="barFiber" class="macro-bar-fill bg-purple-400" style="width: 0%"></div>
+          </div>
+          <div id="remFiber" class="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">35g left</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle 2-Column Workspace: Input Card (Left) + Editable AI Confirmation Preview (Right) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- 1. INPUT CARD -->
+    <div class="lg:col-span-5 sandow-card p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">Log a Meal</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Submit a photo alone, text alone, or both together.</p>
+        </div>
+        <span id="nutritionInputModePill" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
+          Photo or Text
+        </span>
+      </div>
+
+      <form id="nutritionEstimateForm" class="space-y-4">
+        <!-- Meal Type Selector (Breakfast, Lunch, Dinner, Snack) -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-300 mb-1.5">Meal Type</label>
+          <input id="nutritionMealType" type="hidden" value="lunch" />
+          <div id="nutritionMealTypeGroup" class="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Meal type">
+            <button type="button" data-meal-type="breakfast" class="meal-type-pill">Breakfast</button>
+            <button type="button" data-meal-type="lunch" class="meal-type-pill active">Lunch</button>
+            <button type="button" data-meal-type="dinner" class="meal-type-pill">Dinner</button>
+            <button type="button" data-meal-type="snack" class="meal-type-pill">Snack</button>
+          </div>
+        </div>
+
+        <!-- Photo Capture / Upload with Live Preview & Max 1024px JPEG Canvas Compression -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-semibold text-zinc-600 dark:text-zinc-300" for="nutritionPhotoInput">Meal Photo <span class="font-normal text-zinc-500">(optional)</span></label>
+            <span class="text-[10px] text-zinc-500">Auto-compressed &#8804; 1024px JPEG</span>
+          </div>
+
+          <div class="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-3 bg-zinc-50/70 dark:bg-zinc-950/60 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Primary Camera Capture / Upload Input matching spec verbatim -->
+              <label
+                for="nutritionPhotoInput"
+                class="flex-1 min-w-[140px] cursor-pointer inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-zinc-200/80 dark:bg-zinc-900 hover:border-sandow-gold border border-zinc-300 dark:border-zinc-700 text-xs font-bold transition"
+              >
+                <svg class="w-4 h-4 text-amber-600 dark:text-sandow-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8a2 2 0 012-2h2.2l1.2-1.6A1 1 0 019.2 4h5.6a1 1 0 01.8.4L16.8 6H19a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                <span>Take Photo / Upload</span>
+                <input
+                  id="nutritionPhotoInput"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  class="sr-only"
+                />
+              </label>
+
+              <!-- Secondary Gallery Picker (no capture attribute so mobile users can pick existing photos too) -->
+              <label
+                for="nutritionGalleryInput"
+                class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-sandow-gold text-xs font-semibold text-zinc-600 dark:text-zinc-300 transition"
+                title="Choose existing image from device"
+              >
+                <span>Gallery</span>
+                <input
+                  id="nutritionGalleryInput"
+                  type="file"
+                  accept="image/*"
+                  class="sr-only"
+                />
+              </label>
+            </div>
+
+            <!-- Live Photo Preview -->
+            <div id="nutritionPhotoPreviewWrap" class="hidden flex items-center gap-3 pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80">
+              <img
+                id="nutritionPhotoPreview"
+                src=""
+                alt="Meal photo preview"
+                class="w-20 h-20 object-cover rounded-xl border border-zinc-300 dark:border-zinc-700 shrink-0"
+              />
+              <div class="min-w-0 flex-1 space-y-1 text-[11px]">
+                <div id="nutritionPhotoMeta" class="font-mono font-semibold text-zinc-700 dark:text-zinc-200 truncate">Ready</div>
+                <div class="text-zinc-500 dark:text-zinc-400">Stored privately in <code>SandowOS_Photos</code> when saved.</div>
+                <button
+                  id="nutritionPhotoClearBtn"
+                  type="button"
+                  class="text-red-500 dark:text-red-400 hover:underline font-semibold"
+                >
+                  Remove photo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Natural-Language Description Box -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-600 dark:text-zinc-300 mb-1" for="nutritionTextInput">
+            Natural-Language Meal Description <span class="font-normal text-zinc-500">(optional with photo)</span>
+          </label>
+          <textarea
+            id="nutritionTextInput"
+            rows="3"
+            class="sandow-input text-sm leading-relaxed"
+            placeholder="e.g., 200g grilled chicken breast, 150g cooked basmati rice, 1 tbsp olive oil"
+          ></textarea>
+        </div>
+
+        <!-- Submit & Manual Entry Actions -->
+        <div class="space-y-2 pt-1">
+          <button
+            id="nutritionEstimateBtn"
+            type="submit"
+            class="w-full py-3 rounded-xl bg-sandow-gold hover:bg-amber-300 active:scale-[0.99] text-zinc-950 font-extrabold text-sm shadow transition flex items-center justify-center gap-2"
+          >
+            <span>Estimate Macros</span>
+          </button>
+          <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 px-0.5">
+            <span>You'll review &amp; edit before anything is saved.</span>
+            <button
+              id="nutritionManualEntryBtn"
+              type="button"
+              class="text-amber-600 dark:text-sandow-gold hover:underline font-semibold"
+            >
+              Manual entry
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. AI MACRO ESTIMATION CONFIRMATION PREVIEW ZONE -->
+    <div class="lg:col-span-7 space-y-4">
+      <!-- Idle Guidance State (visible on desktop when no active preview/loading) -->
+      <div id="nutritionPreviewIdle" class="hidden lg:flex sandow-card p-6 flex-col items-center justify-center text-center min-h-[340px] border-dashed">
+        <div class="w-12 h-12 rounded-2xl bg-sandow-gold/15 border border-sandow-gold/40 text-amber-600 dark:text-sandow-gold flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold mb-1">AI Macro Review &amp; Confirmation</h3>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed">
+          Click <strong class="text-zinc-700 dark:text-zinc-200">Estimate Macros</strong> on the left to analyze your photo or meal notes via Gemini.
+          An editable breakdown with confidence score, individual food items, and macro totals will appear here so you can fine-tune before saving.
+        </p>
+      </div>
+
+      <!-- Loading Shimmer / Spinner State -->
+      <div id="nutritionPreviewLoading" class="hidden sandow-card p-6 border-2 border-sandow-gold/50">
+        <div class="flex items-center gap-3">
+          <div class="spinner shrink-0"></div>
+          <div>
+            <div class="text-sm font-bold">Estimating Macros with SandowOS Nutrition AI...</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400">Identifying food items, portion weights, and cooking oils.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Confirmation Preview Card (Shown BEFORE Saving) -->
+      <div id="nutritionPreviewCard" class="hidden sandow-card p-5 border-2 border-sandow-gold/75 space-y-4">
+        <!-- Preview Header + Confidence Badge -->
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-sandow-border">
+          <div class="flex items-start gap-3">
+            <div id="previewPhotoThumbWrap" class="hidden shrink-0">
+              <img id="previewPhotoThumb" src="" alt="Attached meal" class="w-12 h-12 rounded-xl object-cover border border-zinc-300 dark:border-zinc-700" />
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="previewCardTitle" class="text-base font-bold">Confirm &amp; Fine-Tune Estimate</h2>
+                <span id="previewConfidenceBadge" class="confidence-badge confidence-high">High Confidence</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <span id="previewInputModeBadge" class="uppercase font-mono">Text</span>
+                <span>&middot;</span>
+                <span id="previewTargetDateLabel">Logging to today</span>
+              </div>
+            </div>
+          </div>
+          <button
+            id="previewDiscardBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-red-400 text-xs text-zinc-500 hover:text-red-500 transition"
+          >
+            Discard
+          </button>
+        </div>
+
+        <!-- Editable Meal Type & Description -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1" for="previewMealType">Meal Type</label>
+            <select id="previewMealType" class="sandow-input text-xs font-semibold">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snack">Snack</option>
+            </select>
+          </div>
+          <div class="sm:col-span-8">
+            <label class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1" for="previewDescription">Meal Summary</label>
+            <input id="previewDescription" type="text" maxlength="160" class="sandow-input text-xs font-medium" placeholder="Concise meal summary" required />
+          </div>
+        </div>
+
+        <!-- Quick Portion Scale Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800">
+          <span class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">Quick Portion Scale:</span>
+          <div id="previewScaleGroup" class="flex flex-wrap items-center gap-1">
+            <button type="button" data-scale-factor="0.5" class="scale-chip">0.5&times;</button>
+            <button type="button" data-scale-factor="0.75" class="scale-chip">0.75&times;</button>
+            <button type="button" data-scale-factor="1" class="scale-chip active">1&times;</button>
+            <button type="button" data-scale-factor="1.25" class="scale-chip">1.25&times;</button>
+            <button type="button" data-scale-factor="1.5" class="scale-chip">1.5&times;</button>
+            <button type="button" data-scale-factor="2" class="scale-chip">2&times;</button>
+          </div>
+        </div>
+
+        <!-- Itemized Food Breakdown (Editable Portion Sizes & Macros) -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-sandow-gold">Itemized Food Breakdown</h3>
+            <div class="flex items-center gap-2">
+              <button
+                id="previewSyncTotalsBtn"
+                type="button"
+                class="text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-sandow-gold hover:underline"
+                title="Set meal totals equal to the exact sum of items below"
+              >
+                Sum from items
+              </button>
+              <button
+                id="previewAddItemBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg border border-sandow-gold/60 text-amber-700 dark:text-sandow-gold hover:bg-sandow-gold hover:text-zinc-950 text-[11px] font-bold transition"
+              >
+                + Add Item
+              </button>
+            </div>
+          </div>
+
+          <div id="previewItemsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Editable Meal Totals (Direct Override Allowed) -->
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold">Meal Totals (Editable)</span>
+            <span id="previewMacroKcalCheck" class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-amber-600 dark:text-sandow-gold font-bold mb-1" for="previewTotalCalories">Calories</label>
+              <input id="previewTotalCalories" type="number" min="0" step="1" class="sandow-input text-sm font-black font-mono text-center py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold mb-1" for="previewTotalProtein">Protein (g)</label>
+              <input id="previewTotalProtein" type="number" min="0" step="0.5" class="sandow-input text-sm font-black font-mono text-center py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-1" for="previewTotalCarbs">Carbs (g)</label>
+              <input id="previewTotalCarbs" type="number" min="0" step="0.5" class="sandow-input text-sm font-black font-mono text-center py-1.5" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold mb-1" for="previewTotalFat">Fat (g)</label>
+              <input id="previewTotalFat" type="number" min="0" step="0.5" class="sandow-input text-sm font-black font-mono text-center py-1.5" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[10px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold mb-1" for="previewTotalFiber">Fiber (g)</label>
+              <input id="previewTotalFiber" type="number" min="0" step="0.5" class="sandow-input text-sm font-black font-mono text-center py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Assumptions Callout -->
+        <div id="previewAssumptionsWrap" class="hidden p-3 rounded-xl bg-zinc-100/70 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">AI Estimation Assumptions</div>
+          <ul id="previewAssumptionsList" class="list-disc pl-4 space-y-0.5 text-[11px] text-zinc-600 dark:text-zinc-300"></ul>
+        </div>
+
+        <!-- Confirm & Save Footer -->
+        <div class="pt-2 border-t border-zinc-200 dark:border-sandow-border flex flex-wrap items-center justify-between gap-3">
+          <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+            Saves to <code>NutritionLogs</code> in your private Google Sheet.
+          </span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              id="previewCancelBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 text-xs font-semibold transition"
+            >
+              Cancel
+            </button>
+            <button
+              id="previewConfirmSaveBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-sandow-gold hover:bg-amber-300 text-zinc-950 font-extrabold text-sm shadow transition"
+            >
+              Confirm &amp; Save Meal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. LOGGED MEALS HISTORY TABLE FOR SELECTED DATE -->
+  <div class="sandow-card p-4 sm:p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="text-base font-bold">Logged Meals</h2>
+          <span id="nutritionHistoryDateLabel" class="text-xs font-mono text-amber-600 dark:text-sandow-gold">Today</span>
+          <span id="nutritionTableLoading" class="hidden inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
+            <span class="spinner !w-3.5 !h-3.5"></span> Syncing...
+          </span>
+        </div>
+        <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Edit macros or delete entries directly — all changes sync immediately to <code>NutritionLogs</code>.</p>
+      </div>
+      <span id="nutritionCountBadge" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">0 entries</span>
+    </div>
+
+    <div class="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+      <table class="w-full text-left text-xs min-w-[680px]">
+        <thead class="text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-sandow-border">
+          <tr>
+            <th class="py-2.5 pr-3">Meal &amp; Time</th>
+            <th class="py-2.5 pr-3">Description</th>
+            <th class="py-2.5 px-2 text-right">Calories</th>
+            <th class="py-2.5 px-2 text-right">Protein</th>
+            <th class="py-2.5 px-2 text-right">Carbs</th>
+            <th class="py-2.5 px-2 text-right">Fat</th>
+            <th class="py-2.5 px-2 text-right">Fiber</th>
+            <th class="py-2.5 pl-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="nutritionTableBody" class="divide-y divide-zinc-200/70 dark:divide-zinc-800/80">
+          <tr>
+            <td colspan="8" class="py-8 text-center text-zinc-500">No meals logged for this date yet.</td>
+          </tr>
+        </tbody>
+        <tfoot id="nutritionTableFoot" class="hidden border-t-2 border-zinc-200 dark:border-sandow-border font-mono font-bold text-xs bg-zinc-50/80 dark:bg-zinc-950/60">
+          <tr>
+            <td colspan="2" class="py-2.5 pr-3 font-sans uppercase tracking-wider text-[11px] text-zinc-500 dark:text-zinc-400">Daily Total</td>
+            <td id="tableFootCal" class="py-2.5 px-2 text-right text-amber-600 dark:text-sandow-gold">0 kcal</td>
+            <td id="tableFootPro" class="py-2.5 px-2 text-right text-emerald-600 dark:text-emerald-400">0g</td>
+            <td id="tableFootCarb" class="py-2.5 px-2 text-right text-sky-600 dark:text-sky-400">0g</td>
+            <td id="tableFootFat" class="py-2.5 px-2 text-right text-amber-600 dark:text-amber-400">0g</td>
+            <td id="tableFootFib" class="py-2.5 px-2 text-right text-purple-600 dark:text-purple-400">0g</td>
+            <td class="py-2.5 pl-3"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,310 @@
+<div class="space-y-6">
+  <!-- Top Header & Time-Range Filter Toolbar -->
+  <div class="sandow-card p-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg font-bold">Progress Analytics &amp; AI Coach</h1>
+        <span id="analyticsRangeLoading" class="hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-600 dark:text-sandow-gold">
+          <span class="spinner !w-3.5 !h-3.5"></span> Loading history...
+        </span>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+        Track strength e1RM, weekly tonnage, nutrition adherence, Sandow proportions, and multi-horizon AI coaching snapshots.
+      </p>
+    </div>
+
+    <!-- Time-Range Filter: 14D | 30D | 90D | 1Y | All -->
+    <div id="analyticsRangeGroup" class="inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border gap-1" role="group" aria-label="Time range filter">
+      <button type="button" data-analytics-range="14d" class="range-pill">14D</button>
+      <button type="button" data-analytics-range="30d" class="range-pill active">30D</button>
+      <button type="button" data-analytics-range="90d" class="range-pill">90D</button>
+      <button type="button" data-analytics-range="1y" class="range-pill">1Y</button>
+      <button type="button" data-analytics-range="all" class="range-pill">All</button>
+    </div>
+  </div>
+
+  <!-- 4 Reactive KPI Summary Tiles -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="sandow-card p-3.5">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Sessions</div>
+      <div id="kpiSessionsVal" class="text-2xl font-black font-mono text-amber-600 dark:text-sandow-gold mt-1">0</div>
+      <div id="kpiSessionsSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">0.0 / week avg</div>
+    </div>
+    <div class="sandow-card p-3.5">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Total Volume</div>
+      <div id="kpiVolumeVal" class="text-2xl font-black font-mono mt-1">0 kg</div>
+      <div id="kpiVolumeSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">0 working sets</div>
+    </div>
+    <div class="sandow-card p-3.5">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Avg Daily Nutrition</div>
+      <div id="kpiNutritionVal" class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1">-- kcal</div>
+      <div id="kpiNutritionSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">0g protein · 0 logged days</div>
+    </div>
+    <div class="sandow-card p-3.5">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Sandow Harmony</div>
+      <div id="kpiSandowVal" class="text-2xl font-black font-mono text-sky-600 dark:text-sky-400 mt-1">--%</div>
+      <div id="kpiSandowSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">No check-ins yet</div>
+    </div>
+  </div>
+
+  <!-- 1. INTERACTIVE CHARTS (2x2 Grid) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Chart 1: Strength Progression Line Chart (Epley e1RM & Max Weight) -->
+    <div class="sandow-card p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">Strength Progression (e1RM &amp; Max Weight)</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Epley Est. 1RM = weight &times; (1 + reps / 30) vs. heaviest set per session.</p>
+        </div>
+        <span id="strengthTrendBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          --
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="analyticsExerciseSelect" class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 shrink-0">Exercise:</label>
+        <select id="analyticsExerciseSelect" class="sandow-input text-xs py-1.5 flex-1 min-w-[180px]">
+          <option value="">-- No logged lifts yet --</option>
+        </select>
+      </div>
+
+      <div class="relative h-64 w-full">
+        <canvas id="strengthProgressionChart"></canvas>
+        <div id="strengthChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-zinc-500 dark:text-zinc-400 px-6 bg-white/80 dark:bg-sandow-panel/80 rounded-xl">
+          Log weighted sets on Track Lifts to visualize your Epley e1RM and max weight progression.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart 2: Training Volume & Consistency Bar Chart -->
+    <div class="sandow-card p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">Training Volume &amp; Consistency</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Weekly total tonnage (kg) alongside completed workout sessions.</p>
+        </div>
+        <span id="volumeConsistencyBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          0 wks
+        </span>
+      </div>
+
+      <div class="relative h-[296px] w-full">
+        <canvas id="volumeConsistencyChart"></canvas>
+        <div id="volumeChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-zinc-500 dark:text-zinc-400 px-6 bg-white/80 dark:bg-sandow-panel/80 rounded-xl">
+          No training sessions found in this time range. Log sets to track weekly volume &amp; consistency.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart 3: Nutrition Adherence Chart (Daily Calories & Protein Trend Lines) -->
+    <div class="sandow-card p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold">Nutrition Adherence</h2>
+            <span id="nutritionChartWindowBadge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-sandow-gold border border-amber-500/30">
+              Last 30 Days
+            </span>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Daily calories (kcal) &amp; protein (g) trend lines against targets.</p>
+        </div>
+        <span id="nutritionAdherenceBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          --
+        </span>
+      </div>
+
+      <div class="relative h-[284px] w-full">
+        <canvas id="nutritionAdherenceChart"></canvas>
+        <div id="nutritionChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-zinc-500 dark:text-zinc-400 px-6 bg-white/80 dark:bg-sandow-panel/80 rounded-xl">
+          Log meals on the Nutrition page to track your daily calorie and protein adherence trends.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart 4: Body Measurements Trend Chart (Weight, Waist, Chest, Arms & Sandow % of Ideal) -->
+    <div class="sandow-card p-4 sm:p-5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold">Body Measurements &amp; Sandow % of Ideal</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Weight, waist, chest, arms &amp; Sandow harmony across quarterly check-ins.</p>
+        </div>
+        <span id="bodyMeasurementsBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300">
+          0 check-ins
+        </span>
+      </div>
+
+      <!-- Series visibility toggles -->
+      <div id="measurementSeriesToggles" class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-meas-series="weight_kg" class="meas-chip active">Weight (kg)</button>
+        <button type="button" data-meas-series="waist_cm" class="meas-chip active">Waist (cm)</button>
+        <button type="button" data-meas-series="chest_cm" class="meas-chip active">Chest (cm)</button>
+        <button type="button" data-meas-series="bicep_cm" class="meas-chip active">Arms (cm)</button>
+        <button type="button" data-meas-series="sandow_pct" class="meas-chip active">Sandow % Ideal</button>
+      </div>
+
+      <div class="relative h-64 w-full">
+        <canvas id="bodyMeasurementsChart"></canvas>
+        <div id="measurementsChartEmpty" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-zinc-500 dark:text-zinc-400 px-6 bg-white/80 dark:bg-sandow-panel/80 rounded-xl">
+          Complete a quarterly intake or Sandow assessment to chart body measurement &amp; proportion trends.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. AI PROGRESS ASSESSMENT PANEL (Multi-Horizon ADK Analytics Agent + Saved Snapshots) -->
+  <div class="sandow-card p-5 space-y-5 border-sandow-gold/40">
+    <!-- Panel Header + Saved Snapshot Picker + Generate CTA -->
+    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-sandow-border">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-base font-bold">AI Progress Assessment</h2>
+          <span id="analyticsSnapshotCountBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400">
+            0 saved
+          </span>
+        </div>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400">
+          Synthesizes <code>LiftLogs</code>, <code>NutritionLogs</code>, <code>BodyMeasurements</code>, and <code>Profile</code> into Short-, Mid-, and Long-Term coaching saved to <code>AnalyticsSnapshots</code>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="analyticsSnapshotSelect"
+          class="sandow-input text-xs py-2 w-auto max-w-[260px] font-mono"
+          aria-label="Select saved AI coaching snapshot"
+        >
+          <option value="">No saved snapshots yet</option>
+        </select>
+        <button
+          id="generateAnalyticsBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-sandow-gold hover:bg-amber-300 active:scale-[0.99] text-zinc-950 font-extrabold text-xs sm:text-sm shadow transition whitespace-nowrap"
+        >
+          Generate AI Progress Assessment
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="analyticsAssessLoading" class="hidden p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-sandow-gold/50 flex items-center gap-3">
+      <div class="spinner shrink-0"></div>
+      <div>
+        <div class="text-sm font-bold">Generating Multi-Horizon AI Progress Assessment...</div>
+        <div class="text-xs text-zinc-500 dark:text-zinc-400">Aggregating lifts, nutrition adherence, and Sandow measurements via ADK Analytics Agent.</div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="analyticsAssessEmpty" class="p-6 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 text-center space-y-2">
+      <div class="text-sm font-bold">No AI Coaching Snapshot Generated Yet</div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto leading-relaxed">
+        Click <strong>Generate AI Progress Assessment</strong> to produce Short-Term (2–4 weeks), Mid-Term (1–3 months), and Long-Term (3–12 months) coaching reports grounded in your data. Every snapshot is saved to <code>AnalyticsSnapshots</code> so you can review it anytime without re-running the LLM.
+      </p>
+    </div>
+
+    <!-- Active / Selected Snapshot Display -->
+    <div id="analyticsAssessContent" class="hidden space-y-5">
+      <!-- Snapshot Metadata + Horizon Tab Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="analyticsSnapshotNotice" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px]">
+            Saved Snapshot
+          </span>
+          <span id="analyticsGeneratedAt" class="font-mono text-zinc-500 dark:text-zinc-400">—</span>
+          <span id="analyticsSnapshotGoalBadge" class="text-[11px] uppercase tracking-wider font-semibold text-amber-600 dark:text-sandow-gold"></span>
+        </div>
+
+        <!-- Tabbed / Stacked View Selector -->
+        <div id="analyticsHorizonTabs" class="inline-flex flex-wrap items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border gap-1">
+          <button type="button" data-horizon-view="all" class="horizon-tab active">All 3 Horizons</button>
+          <button type="button" data-horizon-view="short_term" class="horizon-tab">Short-Term</button>
+          <button type="button" data-horizon-view="mid_term" class="horizon-tab">Mid-Term</button>
+          <button type="button" data-horizon-view="long_term" class="horizon-tab">Long-Term</button>
+        </div>
+      </div>
+
+      <!-- Three Structured Horizon Cards -->
+      <div id="analyticsHorizonGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Short-Term (2-4 weeks) -->
+        <article id="horizonCard-short_term" class="horizon-card p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-sandow-gold">Short-Term</span>
+              <h3 class="text-sm font-bold leading-snug">2–4 Weeks</h3>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Momentum, recovery, calorie/protein consistency &amp; quick wins</p>
+            </div>
+            <span id="status-short_term" class="horizon-status-pill">On Track</span>
+          </div>
+          <div id="summary-short_term" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-zinc-700 dark:text-zinc-200 flex-1"></div>
+          <ul id="highlights-short_term" class="space-y-1.5 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </article>
+
+        <!-- Mid-Term (1-3 months) -->
+        <article id="horizonCard-mid_term" class="horizon-card p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">Mid-Term</span>
+              <h3 class="text-sm font-bold leading-snug">1–3 Months</h3>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Progressive overload, lagging Sandow areas &amp; plateau signals</p>
+            </div>
+            <span id="status-mid_term" class="horizon-status-pill">On Track</span>
+          </div>
+          <div id="summary-mid_term" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-zinc-700 dark:text-zinc-200 flex-1"></div>
+          <ul id="highlights-mid_term" class="space-y-1.5 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </article>
+
+        <!-- Long-Term (3-12 months) -->
+        <article id="horizonCard-long_term" class="horizon-card p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Long-Term</span>
+              <h3 class="text-sm font-bold leading-snug">3–12 Months</h3>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Goal trajectory, sustainability &amp; next-quarter recommendations</p>
+            </div>
+            <span id="status-long_term" class="horizon-status-pill">On Track</span>
+          </div>
+          <div id="summary-long_term" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-zinc-700 dark:text-zinc-200 flex-1"></div>
+          <ul id="highlights-long_term" class="space-y-1.5 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </article>
+      </div>
+
+      <!-- Structured Signals: Key Trends, Plateau Warnings, Next-Week Adjustments -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Key Trends</h3>
+          <ul id="analyticsKeyTrendsList" class="list-disc pl-4 space-y-1 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-red-500 dark:text-red-400">Plateau Warnings</h3>
+          <ul id="analyticsPlateauWarningsList" class="list-disc pl-4 space-y-1 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-sandow-border space-y-2">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-sandow-gold">Next-Week Adjustments</h3>
+          <ul id="analyticsNextWeekList" class="list-disc pl-4 space-y-1 text-xs text-zinc-600 dark:text-zinc-300"></ul>
+        </div>
+      </div>
+
+      <!-- Prioritized Action Items -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-sandow-gold">Prioritized Action Items</h3>
+        <div id="analyticsRecommendationsList" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact 10-Day Rolling Muscle Coverage Mannequin -->
+  <div class="sandow-card p-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5 space-y-2">
+        <h2 class="text-base font-bold">10-Day Muscle Coverage Heatmap</h2>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          Visualizes rolling 10-day effective set volume (1.0&times; primary, 0.5&times; secondary) across all 16 anatomical muscle groups so you can spot under-stimulated areas alongside your Sandow priorities.
+        </p>
+        <div id="analyticsMuscleSummaryPills" class="flex flex-wrap gap-1.5 pt-1 text-[11px]"></div>
+      </div>
+      <div class="lg:col-span-7" data-mannequin-scope="analytics">
+        {% include "partials/MannequinSvg.html" %}
+      </div>
+    </div>
+  </div>
+</div>

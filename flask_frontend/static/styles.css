@@ -1,0 +1,605 @@
+/* Safe-area support for iOS/Android mobile bottom bar */
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Navigation Active States (Dark & Light Mode Ready) */
+.nav-btn {
+  color: #71717a;
+}
+html.dark .nav-btn {
+  color: #a1a1aa;
+}
+.sidebar-nav-btn:hover {
+  background-color: rgba(245, 196, 81, 0.12);
+  color: #18181b;
+}
+html.dark .sidebar-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+.sidebar-nav-btn.active {
+  background-color: #f5c451;
+  color: #09090b !important;
+  font-weight: 700;
+}
+.mobile-nav-btn.active {
+  color: #d97706 !important;
+  background-color: rgba(245, 196, 81, 0.16);
+  font-weight: 700;
+}
+html.dark .mobile-nav-btn.active {
+  color: #f5c451 !important;
+  background-color: rgba(245, 196, 81, 0.14);
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #52525b;
+  border-top-color: #f5c451;
+  border-radius: 9999px;
+  animation: sandow-spin 0.8s linear infinite;
+}
+@keyframes sandow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Theme-adaptive Cards & Form Inputs */
+.sandow-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 1rem;
+}
+html.dark .sandow-card {
+  background-color: #18181b;
+  border-color: #27272a;
+}
+
+.sandow-input {
+  width: 100%;
+  background-color: #fafafa;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #18181b;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+html.dark .sandow-input {
+  background-color: #09090b;
+  border-color: #27272a;
+  color: #f4f4f5;
+}
+.sandow-input:focus {
+  border-color: #f5c451;
+}
+
+/* Interactive Anatomical Mannequin (Default 0 sets = White #FFFFFF with subtle gray outline) */
+.mannequin-svg .muscle-region path,
+.mannequin-svg .muscle-region rect,
+.mannequin-svg .muscle-region ellipse {
+  fill: #ffffff;
+  stroke: #94a3b8;
+  stroke-width: 1.25;
+  cursor: pointer;
+  transition: fill 0.25s ease, stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+}
+.mannequin-svg .muscle-region:hover path,
+.mannequin-svg .muscle-region:hover rect,
+.mannequin-svg .muscle-region:hover ellipse,
+.mannequin-svg .muscle-region.is-active-hover path,
+.mannequin-svg .muscle-region.is-active-hover rect,
+.mannequin-svg .muscle-region.is-active-hover ellipse {
+  stroke: #f5c451 !important;
+  stroke-width: 2.1;
+  filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.55));
+}
+.mannequin-svg .muscle-region.state-primary path,
+.mannequin-svg .muscle-region.state-primary rect {
+  fill: #f5c451 !important;
+  stroke: #ca8a04 !important;
+}
+.mannequin-svg .muscle-region.state-secondary path,
+.mannequin-svg .muscle-region.state-secondary rect {
+  fill: rgba(245, 196, 81, 0.45) !important;
+  stroke: #f5c451 !important;
+}
+.mannequin-svg .muscle-region.state-priority path,
+.mannequin-svg .muscle-region.state-priority rect {
+  fill: #ef4444 !important;
+  stroke: #b91c1c !important;
+}
+.mannequin-svg .muscle-region.state-optimal path,
+.mannequin-svg .muscle-region.state-optimal rect {
+  fill: #10b981 !important;
+  stroke: #047857 !important;
+}
+.mannequin-svg .muscle-region.state-dominant path,
+.mannequin-svg .muscle-region.state-dominant rect {
+  fill: #3b82f6 !important;
+  stroke: #1d4ed8 !important;
+}
+.mannequin-svg .body-outline {
+  fill: #e4e4e7;
+  stroke: #94a3b8;
+  stroke-width: 1.3;
+}
+html.dark .mannequin-svg .body-outline {
+  fill: #27272a;
+  stroke: #52525b;
+}
+
+/* Sweaty-Hand Mobile Steppers & Rest Timer Controls */
+.stepper-btn {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e4e4e7;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+  user-select: none;
+}
+html.dark .stepper-btn {
+  background-color: #27272a;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+}
+.stepper-btn:hover {
+  border-color: #f5c451;
+}
+.stepper-btn:active {
+  transform: scale(0.94);
+  background-color: #f5c451;
+  color: #09090b;
+}
+
+.timer-ctrl-btn {
+  padding: 0.6rem 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid #d4d4d8;
+  background-color: #fafafa;
+  color: #18181b;
+  transition: all 0.15s ease;
+}
+html.dark .timer-ctrl-btn {
+  border-color: #3f3f46;
+  background-color: #09090b;
+  color: #e4e4e7;
+}
+.timer-ctrl-btn:hover {
+  border-color: #f5c451;
+}
+
+.rest-preset-btn {
+  padding: 0.45rem 0.25rem;
+  border-radius: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid #d4d4d8;
+  background-color: transparent;
+  color: #52525b;
+  transition: all 0.15s ease;
+}
+html.dark .rest-preset-btn {
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+.rest-preset-btn.active {
+  background-color: rgba(245, 196, 81, 0.18);
+  border-color: #f5c451;
+  color: #b45309;
+}
+html.dark .rest-preset-btn.active {
+  color: #f5c451;
+}
+
+@keyframes rest-done-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(245, 196, 81, 0);
+  }
+}
+.rest-complete-pulse {
+  animation: rest-done-pulse 1.1s ease-in-out 4;
+}
+
+.plan-ex-card {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e4e4e7;
+  background-color: #fafafa;
+  transition: all 0.15s ease;
+}
+html.dark .plan-ex-card {
+  border-color: #27272a;
+  background-color: #09090b;
+}
+.plan-ex-card:hover,
+.plan-ex-card.selected {
+  border-color: #f5c451;
+  background-color: rgba(245, 196, 81, 0.08);
+}
+
+/* Intake Chat Bubbles & Typing Indicator */
+.chat-row-user {
+  display: flex;
+  justify-content: flex-end;
+}
+.chat-row-assistant {
+  display: flex;
+  justify-content: flex-start;
+}
+.chat-bubble-user {
+  max-width: 84%;
+  background: linear-gradient(135deg, #f5c451, #e5b33d);
+  color: #09090b;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-line;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.chat-bubble-assistant {
+  max-width: 88%;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+html.dark .chat-bubble-assistant {
+  background-color: #18181b;
+  border-color: #27272a;
+  color: #f4f4f5;
+}
+
+/* Animated Typing Indicator Dots */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #f5c451;
+  animation: sandow-bounce 1.2s infinite ease-in-out both;
+}
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes sandow-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Collected Intake Pillar Pills */
+.pillar-pill {
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid #d4d4d8;
+  color: #71717a;
+  font-weight: 600;
+}
+html.dark .pillar-pill {
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+.pillar-pill.done {
+  background-color: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #10b981;
+}
+
+/* Quick-Reply & Multi-Select Chips */
+.quick-chip {
+  padding: 0.35rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #d4d4d8;
+  background-color: #ffffff;
+  color: #27272a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+html.dark .quick-chip {
+  border-color: #3f3f46;
+  background-color: #18181b;
+  color: #e4e4e7;
+}
+.quick-chip:hover {
+  border-color: #f5c451;
+  color: #b45309;
+}
+html.dark .quick-chip:hover {
+  border-color: #f5c451;
+  color: #f5c451;
+}
+.quick-chip.selected {
+  background-color: #f5c451 !important;
+  border-color: #f5c451 !important;
+  color: #09090b !important;
+}
+
+/* PageNutrition: Meal Type Selector, Progress Rings/Bars, Confidence & Scale Pills */
+.meal-type-pill {
+  padding: 0.5rem 0.35rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid #d4d4d8;
+  background-color: #fafafa;
+  color: #52525b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+html.dark .meal-type-pill {
+  border-color: #27272a;
+  background-color: #09090b;
+  color: #a1a1aa;
+}
+.meal-type-pill:hover {
+  border-color: #f5c451;
+  color: #b45309;
+}
+html.dark .meal-type-pill:hover {
+  color: #f5c451;
+}
+.meal-type-pill.active {
+  background-color: #f5c451;
+  border-color: #f5c451;
+  color: #09090b !important;
+}
+
+.macro-ring-stroke {
+  transition: stroke-dashoffset 0.45s ease, stroke 0.25s ease;
+}
+
+.macro-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #e4e4e7;
+  overflow: hidden;
+}
+html.dark .macro-bar-track {
+  background-color: #27272a;
+}
+.macro-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.45s ease;
+}
+
+.confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.confidence-high {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+html.dark .confidence-high {
+  color: #34d399;
+}
+.confidence-medium {
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #b45309;
+}
+html.dark .confidence-medium {
+  color: #fbbf24;
+}
+.confidence-low {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #dc2626;
+}
+html.dark .confidence-low {
+  color: #f87171;
+}
+
+.scale-chip {
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid #d4d4d8;
+  background-color: #ffffff;
+  color: #52525b;
+  transition: all 0.15s ease;
+}
+html.dark .scale-chip {
+  border-color: #3f3f46;
+  background-color: #18181b;
+  color: #a1a1aa;
+}
+.scale-chip:hover {
+  border-color: #f5c451;
+}
+.scale-chip.active {
+  background-color: #f5c451;
+  border-color: #f5c451;
+  color: #09090b !important;
+}
+
+.meal-tag {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.meal-tag-breakfast {
+  background-color: rgba(251, 191, 36, 0.16);
+  color: #b45309;
+}
+html.dark .meal-tag-breakfast {
+  color: #fcd34d;
+}
+.meal-tag-lunch {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+html.dark .meal-tag-lunch {
+  color: #34d399;
+}
+.meal-tag-dinner {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #0369a1;
+}
+html.dark .meal-tag-dinner {
+  color: #38bdf8;
+}
+.meal-tag-snack {
+  background-color: rgba(168, 85, 247, 0.16);
+  color: #7e22ce;
+}
+html.dark .meal-tag-snack {
+  color: #c084fc;
+}
+
+/* PageAnalytics: Range Filter, Measurement Series Toggles, Horizon Tabs & Status Pills */
+.range-pill,
+.horizon-tab {
+  padding: 0.38rem 0.7rem;
+  border-radius: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #52525b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+html.dark .range-pill,
+html.dark .horizon-tab {
+  color: #a1a1aa;
+}
+.range-pill:hover,
+.horizon-tab:hover {
+  color: #18181b;
+}
+html.dark .range-pill:hover,
+html.dark .horizon-tab:hover {
+  color: #ffffff;
+}
+.range-pill.active,
+.horizon-tab.active {
+  background-color: #f5c451;
+  color: #09090b !important;
+}
+
+.meas-chip {
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid #d4d4d8;
+  background-color: transparent;
+  color: #71717a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+html.dark .meas-chip {
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+.meas-chip.active {
+  background-color: rgba(245, 196, 81, 0.16);
+  border-color: #f5c451;
+  color: #b45309;
+}
+html.dark .meas-chip.active {
+  color: #f5c451;
+}
+
+.horizon-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.horizon-status-on_track {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+html.dark .horizon-status-on_track {
+  color: #34d399;
+}
+.horizon-status-needs_adjustment {
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #b45309;
+}
+html.dark .horizon-status-needs_adjustment {
+  color: #fbbf24;
+}
+.horizon-status-plateau_risk {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #dc2626;
+}
+html.dark .horizon-status-plateau_risk {
+  color: #f87171;
+}
+.horizon-status-insufficient_data {
+  background-color: rgba(113, 113, 122, 0.15);
+  border-color: rgba(113, 113, 122, 0.4);
+  color: #52525b;
+}
+html.dark .horizon-status-insufficient_data {
+  color: #a1a1aa;
+}
